@@ -292,6 +292,12 @@ Custom sprites work like any other subobject. They take the arguments name, stil
 
 Custom sprites also take suffix, but more on this later!
 
+Example:
+
+    My_1st_Profile sprite {
+    name: My Name
+    }
+
 ### Comment Syntax
 
 Catalysis lets you leave comments in your script. A comment is text that Catalysis does not "read," but people can. This lets you leave notes to yourself or other collaborators.
@@ -402,6 +408,8 @@ If you ever need to create a "blank" command, put either nothing or an underscor
 sceTalkConvo, _, , my_anchor:
 
 This makes the arguments before my_anchor blank.
+
+As an aside, you can put an arbitrary number of spaces before or after the first word, but before the comma. You may find this useful for formatting purposes.
 
 **NOTE: You may want to look at ****[Introduction to Macros and Configuration](#heading=h.z92n7urefb0x)**** at this point.**
 
