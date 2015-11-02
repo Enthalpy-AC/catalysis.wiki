@@ -54,7 +54,7 @@ Made a black background the default background for an empty place command.
 
 ### Catalysis Prerequisites
 
-Your version of Catalysis depends on your operating system. Windows users should use **[this link](https://www.dropbox.com/s/fpwlnx8s2xokwm1/catalysis%20windows.zip?dl=0)**. Mac users (OS 10.6 or better!) should use **[this link](https://www.dropbox.com/s/jxg5kpiv7qrt0n7/catalysis%20mac.zip?dl=0)**. Those who want the command line version should use **[this link](https://www.dropbox.com/s/gvinvo6v0h212ni/catalysis.zip?dl=0)**. You can use Catalysis by clicking on the executable or running catalysis.py. **Additionally, please install the included font to ensure word wrapping features work properly.**
+Your version of Catalysis depends on your operating system. Pick the appropriate download version from **[this link](https://github.com/Enthalpy-AC/catalysis/releases/latest)**. Those who want the executable version should pick the one specific to their operating system, while those who want the command line version should download the source code. You can use Catalysis by clicking on the executable or running catalysis.py. **Additionally, please install the included font to ensure word wrapping features work properly.**
 
 ### Using Catalysis
 
@@ -132,7 +132,19 @@ Additionally, there may be times when you want to tell Catalysis to do something
     Popup Catalysis_Handle {
     }
 
-A Catalysis handle can consist of any combination of letters, numbers, and underscores, but can’t be a kind of object, like place or popup. **Note that a Catalysis handle is entirely different from a name! **We won’t be needing this feature for a while, but keep it in the back of your mind for now!
+A Catalysis handle can be anything except a kind of object, like a place or popup. If you give an object a handle, that handle will serve as the object's name unless overriden. For example, the above snippet is equivalent to:
+
+    Popup Catalysis_Handle {
+    name: Catalysis_Handle
+    }
+
+and unless you need handle features, that is also equivalent to:
+
+    Popup {
+    name: Catalysis_Handle
+    }
+
+**Note that while a Catalysis handle and name may often be the same, and they have a weakly symmetric relationship syntactically, they are entirely different ideas! A handle is how you point Catalysis to an object, and a name is the object's name in the editor.** We won’t be needing this feature for a while, but keep it in the back of your mind for now!
 
 ### Sound Syntax
 
@@ -812,6 +824,8 @@ Can’t be used on a merged frame.
 **_$subobject name -> subobject_id_**
 
 Hides or reveals a foreground or background object. To hide the object of a pre-defined place, omit the subobject name entirely, not even an underscore, and simply give the pre-defined place’s keyword.
+
+Note that this action uses a subobject's name instead of its handle. This is done here because giving a foreground object a handle will be redundant. This is the one time where the handle-name symmetry means that a name functions like a handle.
 
 **hideSce | revSce**
 
