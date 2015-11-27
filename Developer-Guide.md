@@ -15,9 +15,6 @@ The rules for contributing to Catalysis are as follows:
 * All code should follow Python's 79 character/line rule. Continuation from brackets, curly braces, and parentheses is the preferred way to achieve this.
 
 
-* The commit history should be kept clean.
-
-
 Before you start contributing, you should be familiar with the program's basic objectives and architecture:
 
 
