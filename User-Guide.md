@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [December 15](#december-15)
   * [Set\-up](#set-up)
     * [Catalysis Prerequisites](#catalysis-prerequisites)
     * [Using Catalysis](#using-catalysis)
@@ -42,13 +43,30 @@ Table of Contents
 
 ## Changes/Notes
 
-Auto-uploader has been added.
+### December 15
+* Miscellaneous error messages have been edited to be more useful.
+* Extra spaces at the beginning of a frame command are not purged any longer.
+* Several errors have been corrected throughout the documentation.
+* Expression mode for hiding and revealing introduction conversations, psyche-locks, talk conversations, and objects has had its complexity reduced. Many redundant arguments have been removed.
+* A critical bug when using the point command has been fixed.
+* breakPsy now has a break_now global argument. Setting it to anything will auto-break a lock.
+* Previously, you were not able to use default backgrounds for examination, but were able to for the point action. This is backwards of what AAO allows, so this has been flipped.
+* You can now use commas instead of commas and spaces to separate arguments.
 
-The ideas of "name" and “handle” have been separated.
+The syntax for commands has been changed! Previously, command syntax looked like:
+```
+dispEv, foo, c, $'profiles', 1+shift_if_profile_changed, lr
+```
+This made it hard to tell what was global, what was an expression, and what was multiple. This ambiguity has been resolved under the new syntax:
+```
+argument_name, global_arg_1, global_arg_2
+argument_for_first_set_of_multiples, second_arg
+{expression_argument_for_first_set_of_multiples, $catalysis_anchor$}, second_arg
+{escape_the_\}_brace, generic argument}, generic_arg
+every_line_after_the_argument_name_is_interpreted_as_a_multiple, until_you_hit_a_colon:
+```
 
-The use of built-in backgrounds has now been documented.
-
-Made a black background the default background for an empty place command.
+This is a major change. Please see the actions section if you are still confused.
 
 ## Set-up
 
@@ -62,18 +80,20 @@ Before actually using Catalysis, there are some preliminary steps to do. First, 
 
 Now open up the file called selector.txt. Currently, it looks like:
 
-    USERNAME:
-    nullname
-    PASSWORD:
-    nullpass
-    DIRECTORY:
-    first_directory
-    TRIAL_ID:
-    null
+```
+USERNAME:
+nullname
+PASSWORD:
+nullpass
+DIRECTORY:
+first_directory
+TRIAL_ID:
+null
+```
     
 If you want Catalysis to automatically upload the data into your case, update the username, password, and trial id numbers with the target information. If you do not want those, set the trial id to not be a number. Catalysis will still output the file as testData.txt in the file of your choice, where you can use the [save page](http://aceattorney.sparklin.org/V6_Test/save.php) instead.
 
-The directory field is the directory where the text files to make the trial from are "stored." If you have multiple Catalysis cases, you can keep them in different directories and simply change the directory value to work on a different case.
+The directory field is the folder/directory where you store the text files to make the trial from. If you have multiple Catalysis cases, you can keep them in different directories and simply change the directory value to work on a different case.
 
 You can now run Catalysis to make your first case using Catalysis! Right now, it just creates a popup, so it’s time to learn how to do more with it.
 
@@ -88,20 +108,20 @@ To begin, open up the objects.txt file in yourfirs_directory folder. Let’s sta
 ### Pop-Up Syntax
 
 When you open up the file, you should already see:
-
-    Popup {
-    }
-
-This makes a Popup object, like the popup in the trial Catalysis made in the "Using Catalysis" section. All other objects are written in the same way. Of course, blank pop-ups are boring, so we need to learn attributes.
+```
+Popup {
+}
+```
+This makes a Popup object, as seen in the trial Catalysis made in the "Using Catalysis" section. All other objects are written in the same way. Of course, blank pop-ups are boring, so we need to learn attributes.
 
 To make an attribute, insert a line between the two braces that looks like attribute: value. When making multiple attributes, each goes in its own line.
 
 To make a Popup with the name "My Popup":
-
-    Popup {
-    name: My Popup
-    }
-
+```
+Popup {
+name: My Popup
+}
+```
 Popups have three and only three attributes:
 
 **name** - Give the name of the object.
@@ -111,39 +131,39 @@ Popups have three and only three attributes:
 **base** - Set all other applicable attributes to correspond to the given AAO built-in, if applicable. Applicable for name and path. Table of bases available **[here](https://github.com/Enthalpy-AC/catalysis/wiki/Popup-Table)**.
 
 base, which is common to all objects, combines values that naturally go together. You can make an objection popup just by typing...:
-
-    Popup {
-    base: Objection
-    }
-
+```
+Popup {
+base: Objection
+}
+```
 What if you want the Objection base, but to change the popup to Hold It? Just put two colons after the attribute name, and you use only that attribute’s "piece" of the base. **You can always use two-colon syntax for anything that base handles, and never for anything else.** Observe:
-
-    Popup {
-    base: Objection
-    path:: Hold it
-    }
-
-Rather than typing "Hold it" into the URL bar, the path is set to AAO’s own “Hold It.” Note that we defined the path once to be Objection using base and once to be Hold it using path. Later commands always take priority, so path of Hold it overrides that of Objection.
+```
+Popup {
+base: Objection
+path:: Hold it
+}
+```
+Rather than typing "Hold it" into the URL bar, the path is set to AAO’s own “Hold It.” Note that we defined the path once to be Objection using base and once to be Hold it using path. Later commands always take priority, so the path of Hold it overrides that of Objection.
 
 How, then, do you know what the ‘right’ value for base or double-colon syntax is? It’s supposed to be the most obvious choice possible, but if in doubt, check against the table provided.
 
-Additionally, there may be times when you want to tell Catalysis to do something with a certain object. To do that, you must give the object a Catalysis handle, as below:
-
-    Popup Catalysis_Handle {
-    }
-
+Additionally, there may be times when you want to tell Catalysis to use a certain object later on. To do that, you must give the object a Catalysis handle, as below:
+```
+Popup Catalysis_Handle {
+}
+```
 A Catalysis handle can be anything except a kind of object, like a place or popup. If you give an object a handle, that handle will serve as the object's name unless overriden. For example, the above snippet is equivalent to:
-
-    Popup Catalysis_Handle {
-    name: Catalysis_Handle
-    }
-
+```
+Popup Catalysis_Handle {
+name: Catalysis_Handle
+}
+```
 and unless you need handle features, that is also equivalent to:
-
-    Popup {
-    name: Catalysis_Handle
-    }
-
+```
+Popup {
+name: Catalysis_Handle
+}
+```
 **Note that while a Catalysis handle and name may often be the same, and they have a weakly symmetric relationship syntactically, they are entirely different ideas! A handle is how you point Catalysis to an object, and a name is the object's name in the editor.** We won’t be needing this feature for a while, but keep it in the back of your mind for now!
 
 ### Sound Syntax
@@ -159,16 +179,16 @@ Sound syntax is similar.
 **base** - Set all other attributes to correspond to the given AAO built-in, if applicable. Applicable for name and path. Table of values available **[here](https://github.com/Enthalpy-AC/catalysis/wiki/Sound-Table)**.
 
 The only new thing here is the volume attribute, which returns an error message if it gets a value that isn’t an integer greater than zero. For example, suppose that object_data.txt read like this:
-
-    Sound {
-    base: Anger
-    volume: ohaimark
-    }
-
+```
+Sound {
+base: Anger
+volume: ohaimark
+}
+```
 Because "ohaimark" doesn’t make any sense as a volume, Catalysis will just tell you back:
-
-	Error on line 3 of first_directory/object_data.txt. Volume must be an integer.
-
+```
+Error on line 3 of first_directory/object_data.txt. Volume must be an integer.
+```
 Entering invalid data in other ways will also give you error messages.
 
 Like with popups, sound built-in names are similar to what you see in the editor. The only major difference is that speech is formatted as *Speaker Kind-Of-Bubble*, so *Apollo Gotcha* and *Edgeworth Take That* are both valid.
@@ -189,7 +209,7 @@ Little has changed here, though base names are more complicated than previous ba
 
 Most name bases are an abbreviation to specify which "kind" of track it is, then the track number. The first game is PW (Phoenix Wright), second is JFA, third T&T, fourth AJ, fifth is AAI, and sixth is PP. So the seventh track of AJ is AJ7. Should a single number correspond to multiple tracks, like T&T31, the tracks are labeled T&T31, T&T31a, and T&T31b.
 
-For Orchestra tracks, follow the same syntax as for main-game tracks, but append O to the start of the track. The orchestral version of Prosecutor’s Path’s objection theme is then OPP107. Steven Corteus tracks are the same, but with SC. Tor4 is TOR.
+Orchestra tracks, follow the same syntax as for main-game tracks, but append O to the start of the track. The orchestral version of Prosecutor’s Path’s objection theme is then OPP107. Steven Corteus tracks are the same, but with SC. Tor4 is TOR.
 
 Other remixes, however, do not specify the track numbers in-editor and the primary method of accessing them is thus not viable. In these cases, use the name of the group, then a one-word descriptor. Enigmar’s cornered theme, for instance, is *Enigmar Pursuit*. Note that *Blue Jack* is abbreviated as *BJ*, *Remixes/Trailers* is Trailer, when there are multiple varieties here, they are numbered, but with the 1 being implicit. So Blue Jack’s objection sequence is *BJ Objection*, *BJ Objection 2*, and *BJ Objection 3*. Trailer Pursuit themes must specify the game after *Trailer* to differentiate between the two pursuits.
 
@@ -202,11 +222,11 @@ Other remixes, however, do not specify the track numbers in-editor and the prima
 **base** - Set all other attributes to correspond to the given AAO built-in, if applicable. Applicable for name and base. Table of values available **[here](https://github.com/Enthalpy-AC/catalysis/wiki/Place-Table)**.
 
 Making places is straightforward. Making foreground and background objects, though, requires an extension of the syntax. Remember Catalysis handles from earlier? You’ll need to use one now!
-
-    Place My_1st_Place {
-    base: gant l
-    }
-
+```
+Place My_1st_Place {
+base: gant l
+}
+```
 Now that the place has a handle, we can look at subojects!
 
 ### Foreground and Background Object Syntax
@@ -223,14 +243,14 @@ Now that the place has a handle, we can look at subojects!
 
 **base** - Set all other attributes to correspond to the given AAO built-in, if applicable. Applicable for name and base.
 
-Foreground and background objects are objects that are part of another object, a specific place. Hence, they are sub-objects. Sub-object syntax is near identical to object syntax. The difference is that instead, the first line must be Catalysis_Handle_Of_Object Type_of_Suboject {**.** Here is how to create a background object. Notice that the same rules for defining attributes apply.
-
-    My_1st_Place background {
-    base: aj det
-    name:: pw judge
-    hidden: true
-    }
-
+Foreground and background objects are objects that are part of another object, a specific place. Hence, they are sub-objects. Sub-object syntax is near identical to object syntax. The difference is that instead, the first line must be ```Catalysis_Handle_Of_Object Type_of_Suboject {```. Here is how to create a background object. Notice that the same rules for defining attributes apply.
+```
+My_1st_Place background {
+base: aj det
+name:: pw judge
+hidden: true
+}
+```
 Making a foreground object simply requires switching background to foreground. There are six defaults here: pw judge, pw court, pw det, and then the three aj versions.
 
 ### Evidence Syntax
@@ -250,26 +270,26 @@ Making a foreground object simply requires switching background to foreground. T
 Evidence follows the usual trend, but with a big difference. To write metadata or a description, you need to be able to hit the "enter" button, but Catalysis treats that as the start of a new attribute!
 
 Instead, you can create the equivalent of a newline through line continuation. To use it, start your next line with a colon **immediately** after the first line of the attribute. Here’s a three-line example:
-
-	Evidence Victims_Passport {
-	base: passport
-	metadata: Type: Documents
-	: Submitted as evidence by Detective
-	: Gumshoe at the initial hearing.
-	}
-
-Note that each colon **must** be followed by a space. Additional spaces add into your case.
+```
+Evidence Victims_Passport {
+base: passport
+metadata: Type: Documents
+:Submitted as evidence by Detective
+: Gumshoe at the initial hearing.
+}
+```
+Note that one colon is not followed by a space, and the other is. Both are acceptable. If you used more spaces, Catalysis will insert those into your case.
 
 ### Check Button Syntax
 
 If you want to add a check button, add another subobject! The subobjects here are text, image, and sound, and they all only have one attribute: content. Only the content of text supports line continuation. As example:
-
-	Victims_Passport text {
-	content: Shows the victim was out of
-	: the country until the day before the
-	: murder.
-	}
-
+```
+Victims_Passport text {
+content: Shows the victim was out of
+: the country until the day before the
+: murder.
+}
+```
 ### Profile Syntax
 
 Profiles are the same as always!
@@ -305,31 +325,31 @@ Custom sprites work like any other subobject. They take the arguments name, stil
 Custom sprites also take suffix, but more on this later!
 
 Example:
-
-    My_1st_Profile sprite {
-    name: My Name
-    }
-
+```
+My_1st_Profile sprite {
+name: My Name
+}
+```
 ### Comment Syntax
 
 Catalysis lets you leave comments in your script. A comment is text that Catalysis does not "read," but people can. This lets you leave notes to yourself or other collaborators.
 
 To do a comment on a single line, start the line with a double /. For example:
-
-	// This is a comment.
-
+```
+// This is a comment.
+```
 To do one on multiple lines, start the first line with /* and end the last with */. If you wish, these characters may be on their own lines. For example, both:
-
-    /*
-    This is my comment.
-    Isn’t is nice?
-    */
-
+```
+/*
+This is my comment.
+Isn’t is nice?
+*/
+```
 and
-
-    /* This is my comment.
-    Isn’t is nice? */
-
+```
+/* This is my comment.
+Isn’t is nice? */
+```
 are valid.
 
 ## Writing Frames
@@ -341,28 +361,28 @@ Objects won’t do much without frames! Frame syntax is radically different from
 ### Writing Dialogue
 
 Dialogue in Catalysis is as simple as writing, but you need to preface each frame with a command. When all you want is dialogue, use the command  null. To make a single frame of dialogue, write in frame_data.txt:
-
-	null:
-	This is my first frame, and it’s going to be awesome! I’m \so\ excited!
-
+```
+null:
+This is my first frame, and it’s going to be awesome! I’m \so\ excited!
+```
 Catalysis automatically adds the proper line breaks and pauses. (To disable either feature or edit the auto-pause, see [Config Syntax](#heading=h.auwbz6rbgwes), which also describes Catalysis’s automatic quote replacement.) This may result in unintended four-liners, which must be fixed manually.
 
 To exempt a punctuation mark from having a pause added after it, prefix the punctuation mark with the character \. This is referred to as "escaping" the character. A \ must also be escaped, unless pauses are disabled.
 
 To write the above frame without any pauses, write:
-
-	null:
-	This is my first frame\, and it’s going to be awesome\! I’m \\so\\ excited!
-
+```
+null:
+This is my first frame\, and it’s going to be awesome\! I’m \\so\\ excited!
+```
 The ending punctuation needs no \ because the last punctuation mark is never followed by a pause.
 
 To add a blank line of dialogue, create a newline and give it nothing but spaces. For example:
-
-	null:
-	This is my first frame, and it’s going to be awesome! I’m \so\ excited!
+```
+null:
+This is my first frame, and it’s going to be awesome! I’m \so\ excited!
         
-	There were spaces on the above frame, so you’ll see a newline.
-
+There were spaces on the above line, so you’ll see a newline in the dialogue
+```
 Adding a speaker requires covering additional Profile syntax…
 
 ### Aside: Return to Profile Syntax
@@ -384,20 +404,20 @@ suffix is more complicated when used in a profile, because it has to be able to 
 * To do multiple redefinitions in a single line, separate them with a comma and a space.
 
 For example, Lisa Basil has three sprites: normal, happy, and nervous. To redefine happy and nervous, the syntax could be any of the following three:
-
-	suffix: happy: hap, nervous: nerv
-    suffix: nervous: nerv, happy: hap
-    suffix: happy: hap, nerv
-
+```
+suffix: happy: hap, nervous: nerv
+suffix: nervous: nerv, happy: hap
+suffix: happy: hap, nerv
+```
 Syntax here can seem imposing, so reread this section and experiment around, if necessary.
 
 ### Speaker Syntax
 
 So, how do you add a speaker? Replace the line that said "null" with a prefix, a period, and then the suffix. To make a Lisa Basil with default prefix and suffix say that last frame...
-
-	lb.n:
-	This is my first frame, and it’s going to be awesome! I’m so excited!
-
+```
+lb.n:
+This is my first frame, and it’s going to be awesome! I’m so excited!
+```
 Alternately, if you want Lisa to speak without defining a new sprite for her on this frame, just type lb: instead of lb.n:
 
 Observe how quick it is to specify this! This is the advantage of a text-based system, and short keywords. **Specifying a character counts as a command.**
@@ -405,23 +425,20 @@ Observe how quick it is to specify this! This is the advantage of a text-based s
 ### Command Syntax
 
 To do anything else with frames, use the command library! Each command will be explained in turn, but the general syntax looks like this:
-
-	command, argument, argument
-	prefix.suffix
-	command
-	prefix.suffix:
-
-Commands go on separate rows, with arguments separated by a comma **and** a space. A colon ends the last command row, to tell Catalysis that what comes next is dialogue.
+```
+command, argument, argument
+command
+prefix.suffix:
+```
+Commands go on separate rows, with arguments separated by a comma and no more than one space. (Any other spaces go into the command) A colon ends the last command row, to tell Catalysis that what comes next is dialogue.
 
 If you ever need to use a "literal" character or characters that Catalysis uses as part of the grammar, escape it. These symbols are commas followed by a space, : at the end of a command, _ at the end of an argument, and \. For example “Override\, with space:” would be processed as the single “Override, with space,” going into dialogue, while “Override\\, with space\:” is split into “Override\” and “with space:”.
 
-If you ever need to create a "blank" command, put either nothing or an underscore after the comma and space. For example:
-
+If you ever need to create a "blank" argument for a command, put an underscore or nothing (optionally prefaced with a space) after the comma. For example:
+```
 sceTalkConvo, _, , my_anchor:
-
-This makes the arguments before my_anchor blank.
-
-As an aside, you can put an arbitrary number of spaces before or after the first word, but before the comma. You may find this useful for formatting purposes.
+```
+This makes both arguments before my_anchor blank.
 
 **NOTE: You may want to look at ****[Introduction to Macros and Configuration](#heading=h.z92n7urefb0x)**** at this point.**
 
@@ -558,68 +575,49 @@ Command fail takes no arguments but starts the fail conversation. You can have f
 Takes no arguments, and ends the cross-examination.
 
 #### Example
-
-	/* There’s no linebreak between these two because you can’t 
-
+```
+/* There’s no linebreak between these two because you can’t 
 create a new frame between starting the cross-examination and
-
 cross-examination statements. Also, this statement has no
-
 press conversation. */
 
 ceStart
-
 ceStatement, skip:
-
 This is the first statement.
 
 // Element alpha contradicts this statement.
-
 ceStatement
-
 contra, alpha, CE1flag:
-
 This is the second statement.
 
 assist
-
 color, red:
-
 This text is in red.
 
 null:
-
 A blank frame in the conversation.
 
 // The following dialogue has Phoenix speaking.
-
 press
-
 pw.n:
-
 The press conversation has begun.
 
 // This failure conversation is optional.
-
 fail:
-
 You get a penalty!
 
-	// As soon as we’re out of failEnd, we’re out of the CE. 
-
+// As soon as we’re out of failEnd, we’re out of the CE. 
 ceEnd
-
 anc, CE1flag:
-
 You found the contradiction.
-
+```
 ### Investigations
 
 Like cross-examinations, investigations rely on commands given in a very exact sequence. The general rule here is that each command must follow the next, with the exception that convo commands can be skipped entirely or repeated, and sceLocks can be skipped.
 
 **sceIntro**
 
-Takes two arguments, a mandatory name for the investigation, and an optional argument to hide the investigation. (Any argument will hide the conversation.) Starts the introduction conversation.
+Takes two arguments, an optional name for the investigation, and an optional argument to hide the investigation. (Any argument here will hide the conversation.) Starts the introduction conversation.
 
 **sceMain**
 
@@ -633,7 +631,7 @@ Takes no arguments, but starts the talk conversations.
 
 **sceTalkConvo**
 
-Takes a mandatory argument to name the conversation, and an optional argument. Supplying anything for it hides the talk conversation.
+Takes an optional argument to name the conversation, an optional hidden argument, and an optonal anchor for the talk conversation. Supplying anything for thei hidden argument hides the talk conversation.
 
 **scePres**
 
@@ -649,159 +647,178 @@ Starts the psyche-lock sequence and takes arguments. If the first argument is a 
 
 **sceExam**
 
-Creates the examine option and takes as a mandatory argument the Catalysis name of the place to examine. Commands entered from here until the next investigation command create the default examine. Does NOT support use of a pre-defined place, though places with a pre-defined place background are acceptable.
+Creates the examine option and takes as an optional argument the Catalysis name of the place to examine. If no argument is supplied, it will default to the black place. Commands entered from here until the next investigation command create the default examine.
 
 **sceExamConvo**
 
-Creates an examine option. It takes as a mandatory argument the shape to create: poly for polygon, rect for rectangle, or circle for circle. It also takes as arguments the pixel-numbers that specify the region to examine. poly requires a sequence of x and y coordinates, rect requires upper-left x, upper-left y, lower-right x, lower-right y, and circle needs x-coordinate of the center, y-coordinate of the center, and radius.
+Creates an examine option. It takes as a mandatory argument the shape to create: poly for polygon, rect for rectangle, or circle for circle. It also takes as arguments the pixel-numbers that specify the region to examine. poly requires a sequence of x and y coordinates, rect requires upper-left x, upper-left y, lower-right x, lower-right y, and circle needs x-coordinate of the center, y-coordinate of the center, and radius. Comma escaping is unnecessary.
 
 **sceMove**
 
 Creates the move options. Its arguments are a sequence of anchors from sceMain of the scenes to move to, and name overrides. To omit a name override, simply don’t type anything after the comma and space, or use the underscore notation.
 
 #### Example
-
+```
 sceIntro, My Scene:
-
 Introduction conversation initiated.
 
 null:
-
 Introduction conversation closed.
 
 // Setting the place to be the Office…
-
 sceMain, Place_Anchor
-
 place, Office
 
 sceTalk
-
 sceTalkConvo, First Talk Option, , my_anchor:
-
 Because I included nothing after the comma and space, this talk option isn’t hidden. It has an anchor set, and the first frame is blank except for this text.
 
 null:
-
-But the default talk option is completely empty.
+The def
 
 scePres
-
 color, green:
-
 This is the default present dialogue.
 
 scePresConvo, Badge:
-
 As long as the Badge evidence exists, this piece of dialogue...
 
 null:
-
 ...will control the present conversation for presenting it.
 
 sceLocks, dummy, 38, 194:
-
 This is the psyche-lock convo. The lock is hidden. Removing the word "dummy" and just having , , would reveal it.
 
 sceExam, Office:
-
 Have a default examine conversation!
 
 sceExamConvo, circle, 30, 45, 90:
-
 This will trigger if the user clicks the circle of radius 30, centered at 45, 90.
 
 sceMove, Place_Anchor, Override Name
-
+```
 ### Actions
 
 Catalysis allows actions, and the complexity of writing an action depends on how complex of a use you want. The following rules apply:
 
-* Actions have a global part. The global part can be only used once in an action, while the multiple part may be repeated within an action.
+* The first line starts with the name of the action. It takes arguments corresponding to the global part, things that the action can only do once (like theframe to redirect on failure).
+
+* Each line after this, until a line either ends in an unescaped colon or is blank, is interpreted as a multiple part. A multiple part can be repeated within the action (like a piece of evidence to accept).
 
 * The global part and the multiple part may each have "subparts" that correspond to a single thing you can select through the editor.
 
-* To write a subpart of an action as a runtime expression, prefix the expression value of that part with a $. A subpart of a global or multiple part may have *further* subparts when a runtime expression is used, and those additionals subparts need not be prefixed with $. **If you do not want to use expressions, you don’t need to use $.**
+* To write an argument of an action - global or multiple - as a runtime expression, enclose the expression value of that part with { and }. An argument may have *further* pieces when a runtime expression is used, and those additionals pieces need not be prefixed with anything. **If you do not want to use expressions, you don’t need to use { and }.**
 
-* $ is escaped, even if you are not in expression mode.
+* If you want a literal $ in expression mode, escape it with \\. If you want a literal { or } in any mode, escape it with \\.
 
 * To use an anchor value in an expression, enclose the anchor name in $. Only anchors that make sense in context can be used. Acceptable anchors are named objects, frame numbers, talk options, scenes, etc. The kind of anchor to use depends on context.
 
-The following examples illustrate the principles:
+The following examples illustrate these principles:
 
-dispEv, Badge, tr, Magatama, bl
+```
+setOver, alpha
+```
 
-A normal command to display the evidence with handle "Badge" in the topright, and the “Magatama” evidence in the bottom-left. This is an example of multiple parameters.
+A normal command with a single global argument.
 
-dispEv, Badge, $my_expression
+```
+dispEv
+Badge, tr
+Magatama, bl
+```
+
+A normal command with two multiple parameters. The first displays the "Badge" evidence in the topright, and the second displays "Magatama" in the bottom-left. This is an example of multiple parameters.
+
+```
+dispEv
+Badge, {my_expression}
+```
 
 The same command, but the position is now the runtime expression "my_expression" without quotes. To see what normal values for an argument are like, try experimenting in the editor.
 
-dispEv, Badge, \$my_expression
+```
+dispEv
+Badge, \{my_expression
+```
 
-You are no longer making an expression, but trying to select the built-in position that goes with $my_expression. Catalysis will throw an error.
+You are no longer making an expression, but trying to select the built-in position that goes with {my_expression.
 
-dispEv, $’evidence’, 1, tr
+```
+dispEv
+{'evidence', 1}, tr
+```
 
-The first argument has been replaced with an expression. Making the evidence to select an expression splits it into two further subparts. Only the first new term needs to be $-prefixed.
+The first argument has been replaced with an expression. Making the evidence to select an expression splits it into two further pieces.
 
-dispEv, $’evidence’, $Badge$+1, tr
+```
+dispEv
+{'evidence', $Badge$+1}, tr
+```
 
 The word "Badge" is now enclosed in $. Since it’s part of an expression, Catalysis will replace $Badge$ with the value that the anchor “Badge” corresponds to, assuming the $Badge$ anchor makes sense. Here, it “makes sense” for Badge to refer to the id of the evidence named “Badge,” so Catalysis will use that. If you set “Badge” to something else, like a talk conversation, that makes no sense, so Catalysis crashes.
 
-dispEv, Badge, $my_expression$
+```
+dispEv
+Badge, $my_expression$
+```
 
-Even if you’ve set an anchor named "my_expression," there is no kind of anchor that makes sense in the space for a position. Catalysis will ignore this.
+Even if you’ve set an anchor named "my_expression," there is no kind of anchor that makes sense in the space for a position. Catalysis will crash.
 
 Syntax for actions is more complicated, and has the following subheading:
 
-**_global: global args; multiple: multiple args_**
+***global: global args; multiple: multiple args***
 
-**_$global args -> This maps each multiple arg, to each "subpart" in expression mode*_**
+*$global args -> This maps each multiple arg, to each "subpart" in expression mode*
 
-**_$multiple args -> If this ends in an asterisk*, it supports an anchor, even in expression mode _**
+*$multiple args -> If this ends in an asterisk\*, it supports an anchor, even in expression mode*
+
+___
 
 **dispEv**
 
-**_global: None; multiple: evidence/profile handle, position keyword_**
+***global: None; multiple: evidence/profile handle, position keyword***
 
-**_$evidence/profile id -> evidence_or_profile*, object_id*_**
+*$evidence/profile handle -> evidence_or_profile\*, object_id\**
 
-**_$position keyword -> position term_**
+*$position keyword -> position term*
 
 Displays evidence. Valid position keywords are *tl, tr, bl, br, a, topleft, topright, bottomleft, bottomright, and auto*.
 
 **hideEv | revEv**
 
-**_global: None; multiple: evidence/profile handle_**
+***global: None; multiple: evidence/profile handle***
 
-**_$evidence/profile id -> evidence_or_profile*, object_id*_**
+*$evidence/profile handle -> evidence_or_profile\*, object_id\**
 
 Hides or reveals evidence.
 
 **setOver | proceed**
 
-**_global: frame anchor; multiple: None_**
+***global: frame anchor; multiple: None***
 
-**_$frame anchor -> frame_id*_**
+*$frame anchor -> frame_id\**
 
 Sets the game over redirection or frame to proceed to. Can’t be used on a merged frame.
 
 **hideFrame | revealFrame**
 
-Sets the frame to hide or reveal. Identical to setOver in use, except it can take a series of arguments. Usable on a merged frame.
+***global: None; multiple: frame anchor**
+
+*$frame anchor -> frame_id\**
+
+Sets the frame to hide or reveal. Usable on a merged frame.
 
 **gameOver**
 
-**_global: kind_of_gameover, data_to_send, series_part_to_go_to, frame_to_go_to; multiple: None_**
+***global: kind_of_gameover, data_to_send, series_part_to_go_to, frame_to_go_to; multiple: None***
 
-**_$kind_of_gameover -> Kind keyword -> kind_of_gameover_**
+*$kind_of_gameover -> Kind keyword -> kind_of_gameover*
 
-**_$data_to_send -> Data keyword -> data_to_send_**
+*$data_to_send -> Data keyword -> data_to_send*
 
-**_$series_part_to_go_to -> Position-in-series ID -> series_part_to_go_there_**
+*$series_part_to_go_to -> Position-in-series ID -> series_part_to_go_there*
 
-**_$frame_to_go_to -> Frame ID -> frame_to_go_to_**
+*$frame_to_go_to -> Frame ID -> frame_to_go_to*
 
 Sets the game over redirection. If there are any expressions, or the first argument is another, all arguments are needed. If the first argument is next, the first two arguments are needed. If the first argument is none or end.
 
@@ -817,11 +834,11 @@ Can’t be used on a merged frame.
 
 **hideObj | revObj**
 
-**_global: None; multiple: handle of subobject’s place, subobject name_**
+***global: None; multiple: handle of subobject’s place, subobject name***
 
-**_$handle of subobject’s place -> place_id*_**
+*$handle of subobject’s place -> place_id\**
 
-**_$subobject name -> subobject_id_**
+*$subobject name -> fg_or_bg, subobject_id**
 
 Hides or reveals a foreground or background object. To hide the object of a pre-defined place, omit the subobject name entirely, not even an underscore, and simply give the pre-defined place’s keyword.
 
@@ -829,129 +846,131 @@ Note that this action uses a subobject's name instead of its handle. This is don
 
 **hideSce | revSce**
 
-**_global: scene anchor; multiple: None_**
+***global: scene anchor; multiple: None***
 
-**_$scene anchor -> scene_type, scene_id*_**
+*$scene anchor -> scene_type, scene_id\**
 
 Hides or reveals a scene.
 
 **hideIntro | revIntro**
 
-**_global: scene anchor; multiple: None_**
+***global: scene anchor; multiple: None***
 
-**_$scene anchor -> scene_type, scene_id*, scene_type, scene_id*, section_type, section_id_**
+*$scene anchor -> scene_type, scene_id\*, section_type, section_id\**
 
 Hides or reveals a scene’s introduction conversation.
 
 **hideTalk | revTalk**
 
-**_global: talk anchor; multiple: None_**
+***global: talk anchor; multiple: None***
 
-**_$talk anchor -> scene_type, scene_id*, scene_type, scene_id*, section_type, section_id, scene_type, scene_id*, section_type, section_id, conv_type, conv_id*_**
+*$talk anchor -> scene_type, scene_id\*, section_type, section_id, conv_type, conv_id\**
 
 Hides or reveals a scene’s talk conversation.
 
 **hidePsyButton | revPsyButton**
 
-**_global: scene anchor; multiple: None_**
+***global: scene anchor; multiple: None***
 
-**_$scene anchor -> scene_type, scene_id*, scene_type, scene_id*, section_type, section_id_**
+*$scene anchor -> scene_type, scene_id\*, section_type, section_id\**
 
 Hides or reveals a scene’s psyche-lock conversation.
 
 **hidePsy | revPsy**
 
-**_global: None; multiple: None_**
+***global: None; multiple: None***
 
 Hides or reveals a scene’s physical psyche-locks. Can only be used in a scene.
 
 **breakPsy**
 
-**_global: None; multiple: lock_id_**
+***global: auto_break; multiple: lock_id***
 
-**_$lock_id -> scene_type, scene_id, section_type, section_id, lock_id_**
+*$auto_break -> hide_if_set*
 
-Hides or reveals a scene’s physical psyche-locks. Can only be used in a scene. Giving 0 is equivalent to the "automatic" lock break.
+*$lock_id -> scene_type, scene_id, section_type, section_id, lock_id*
+
+Hides or reveals a scene’s physical psyche-locks. Can only be used in a scene. Giving any argument for the global will auto-hide one psyche-lock. Hiding lock number 0 is equivalent to using the automatic feature to hide a lock.
 
 **setHealth | redHealth**
 
-**_global: points; multiple: None_**
+***global: points; multiple: None***
 
-**_$points -> points_**
+*$points -> points*
 
 Sets or reduces health, per the given number. Can’t be used on a merged frame.
 
 **flashHealth | incHealth**
 
-**_global: points; multiple: None_**
+***global: points; multiple: None***
 
-**_$points -> points_**
+*$points -> points*
 
 Flashes or increases health, per the given number.
 
 **choice**
 
-**_global: back_button; multiple: choice_text, frame_anchor_**
+***global: back_button; multiple: choice_text, frame_anchor***
 
-**_$back_button -> back_button_yes_or_no_**
+*$back_button -> back_button_yes_or_no*
 
-**_$choice_text -> choice_text_**
+*$choice_text -> choice_text*
 
-**_$frame_anchor -> frame_id*_**
+*$frame_anchor -> frame_id\**
 
-Displays a list of options for the player to choose from. Cannot be called on a merged frame. The back_button argument will only be used if you are in psyche-locks, in which case it will be the first argument. Giving any non-blank argument enables the back button unless using an expression, while giving a back button will hide it.
+Displays a list of options for the player to choose from. Cannot be called on a merged frame. The back_button argument will only be used if you are in psyche-locks. Giving any non-blank argument enables the back button unless using an expression.
 
 **askEv**
 
-**_global: back_button, permissible_evidence_keyword, fail_frame_anchor; multiple: evidence/profile handle, frame_anchor_**
+***global: back_button, permissible_evidence_keyword, fail_frame_anchor; multiple: evidence/profile handle, frame_anchor***
 
-**_$back_button -> back_button_yes_or_no_**
+*$back_button -> back_button_yes_or_no*
 
-**_$evidence_keyword -> evidence-keyword_**
+*$permissible_evidence_keyword -> evidence-keyword*
 
-**_$fail_frame_anchor -> frame_id*_**
+*$fail_frame_anchor -> frame_id\**
 
-**_$evidence/profile -> evidence_or_profile*, object_id*_**
+*$evidence/profile -> evidence_or_profile\*, object_id\**
 
-**_$frame_anchor -> frame_anchor*_**
+*$frame_anchor -> frame_anchor\**
 
 Prompts the player for evidence. Back button behavior is the same as with choice. The evidence keyword determines what evidence can be presented. The keywords are *ev*, *evidence*, *pro*, *profiles*, and *all*.
 
 **point**
 
-**_global: back_button, background, fail_frame_anchor; multiple: movement_term, frame_anchor_**
+***global: back_button, background, fail_frame_anchor; multiple: movement_term(s), frame_anchor***
 
-**_$back_button -> back_button_yes_or_no_**
+*$back_button -> back_button_yes_or_no*
 
-**_$background -> place id*_**
+*$background -> place id\**
 
-**_$fail_frame_anchor -> frame_id*_**
+*$fail_frame_anchor -> frame_id\**
 
-**_$movement_term -> movement_term_**
+*$movement_term -> movement_term*
 
-**_$frame_anchor -> frame_anchor*_**
+*$frame_anchor -> frame_anchor\**
 
-Prompts the player to point at an area. Back button behavior is the same as with choice. The movement term follows the same rules as a term in sceExamConvo, but no spaces are allowed between coordinates and the shape. Example: *circle, 50, 50, 100* becomes *circle,50,50,100*.
+Prompts the player to point at an area. Back button behavior is the same as with choice. The movement term follows the same rules as a term in sceExamConvo, but commas do not need to be escaped here. Again, comma escaping is unnecessary, even in expression mode.
 
 **playerIn**
 
-**_global: None; multiple: name, type keyword, password_**
+***global: None; multiple: name, type keyword, password***
 
-**_$name -> name_**
+*$name -> name*
 
-**_$type keyword -> type_**
+*$type keyword -> type*
 
-**_$password -> password_**
+*$password -> password*
 
 Defines a variable with the given name, based on player input. Acceptable keywords for the type are *s*, *string*, *w*, *word*, *f*, and *float*. If any non-blank argument is given in value mode for the password argument, password mode will be enabled. Cannot be used on a merged frame.
 
 **varDef**
 
-**_global: None; multiple: name, value_**
+***global: None; multiple: name, value***
 
-**_$name -> name_**
+*$name -> name*
 
-**_$value -> value_**
+*$value -> value*
 
 Defines variables with the given names and values.
 
@@ -959,29 +978,29 @@ Defines variables with the given names and values.
 
 **_global: object type keyword, test variable, test expression, fail frame anchor; multiple: success value, frame anchor_**
 
-**_$object type keyword -> object type_**
+*$object type keyword -> object type*
 
-**_$test variable -> test variable_**
+*$test variable -> test variable*
 
-**_$test expression -> test expression_**
+*$test expression -> test expression*
 
-**_$fail frame anchor -> fail frame id*_**
+*$fail frame anchor -> fail frame id\**
 
-**_$success value -> success value_**
+*$success value -> success value*
 
-**_$frame anchor -> frame id*_**
+*$frame anchor -> frame id\**
 
 Compares a given value or expression against various values and goes to the frame that matches the values, or the failure conversation. The permissible object type keywords are *exp*, *expression*, *var*, and *var_name*. If the object type keyword is not an expression, you can skip test variable or test expression, whichever is inapplicable. Cannot be used on a merged frame.
 
 **condit**
 
-**_global: fail frame anchor; multiple: condition to test, target frame anchor_**
+***global: fail frame anchor; multiple: condition to test, target frame anchor***
 
-**_$fail frame anchor -> fail frame id*_**
+*$fail frame anchor -> fail frame id\**
 
-**_$condition to test -> condition to test_**
+*$condition to test -> condition to test*
 
-**_$target frame anchor -> target frame id*_**
+*$target frame anchor -> target frame id\**
 
 Checks all given conditions and goes to the frame matching the first true condition. If all conditions are false, it goes to the first false frame. Cannot be used on a merged frame.
 
@@ -998,39 +1017,26 @@ Catalysis is quasi-customizable, giving the ability to create custom commands an
 ### Macro Syntax
 
 You can write any custom command as a sequence of other commands or macros through the following syntax:
-
-    macro_name {
-
-    macro_line_1_with_arguments
-
-    ...
-
-    }
-
+```
+macro_name {
+macro_line_1_with_arguments
+}
+```
 macro_line_1 is a command, just as in frame_data.txt, except without any colon syntax. The command can be calling a character. Or it could be another macro, as demonstrated here:
+```
+gen_obj {
+wait, 1500
+popup, obj
+music
+dialogue, [#s]
+sound, shout
+}
 
-	gen_obj {
-
-	wait, 1500
-
-	popup, obj
-
-	music
-
-	dialogue, [#s]
-
-	sound, shout
-
-	}
-
-	pw_obj {
-
-	gen_obj
-
-	sound, pw_obj
-
-	}
-
+pw_obj {
+gen_obj
+sound, pw_obj
+}
+```
 Calling the gen_obj command will create a generic objection, but calling pw_obj will make it Phoenix’s objection. Note that there is a pw_obj macro and a pw_obj sound object. This is fine! A macro can take any name except a name of a default Catalysis command, or CONFIG.
 
 ### Utility Functions
@@ -1045,36 +1051,32 @@ Makes a frame. Takes no argument.
 
 Adds everything after the first comma and space into the textbox without word wrapping or pausing. This is intended mainly for effects like adding pauses. Literal \ must be escaped. Having a spare \ at the end of the command will create a newline.
 
+**set_sprite**
+
+Sets the sprite. Takes the prefix and suffix of the relevant sprites as the arguments.
+
 ### Configuration Syntax
 
 Configuration is also done in macro_parser.txt. It looks like:
-
-    CONFIG {
-
-    config_attribute: config_value
-
-    ...
-
-    }
-
+```
+CONFIG {
+config_attribute: config_value
+config_attribute_2: coinfig_value_2
+}
+```
 This syntax is near identical to object syntax. Setting autopause or autowrap will toggle on/off Catalysis’s automatic pausing and wrapping. Giving a punctuation mark followed by a number will change the pause Catalysis sets for that symbol, with 0 removing the pause altogether.  Valid punctuation is one of: . ! , - ? … ; :
 
 There is also the autoquote command, which toggles Catalysis’s default behavior of converting the "stylized" single and double quotes to the more AAO compatible ASCII characters. (Technically, Unicode 2018 and 2019 turn to 27, and Unicode 201C and 201D turn to 22.)
 
 The following code, which disables word wrap, disables pausing for colons, and adjusts the pause of a single period, and multiple periods. Note that … stands for any grouping of more than one period, which is taken to be an ellipsis.
-
-	CONFIG {
-
-	autowrap: false
-
-	:: 0
-
-	.: 200
-
-	...: 1000
-
-	}
-
+```
+CONFIG {
+autowrap: false
+:: 0
+.: 200
+...: 1000
+}
+```
 ### Comment Syntax
 
 Comments can be added with the same syntax as before. Both kinds of comments are allowed anywhere.
