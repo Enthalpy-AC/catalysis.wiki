@@ -709,9 +709,11 @@ Catalysis allows actions, and the complexity of writing an action depends on how
 
 * To write an argument of an action - global or multiple - as a runtime expression, enclose the expression value of that part with { and }. An argument may have *further* pieces when a runtime expression is used, and those additionals pieces need not be prefixed with anything. **If you do not want to use expressions, you don’t need to use { and }.**
 
-* If you want a literal $ in expression mode, escape it with \\. If you want a literal { or } in any mode, escape it with \\.
+* If you want a literal $ or : in expression mode, escape it with \\. If you want a literal { or } in any mode, escape it with \\.
 
 * To use an anchor value in an expression, enclose the anchor name in $. Only anchors that make sense in context can be used. Acceptable anchors are named objects, frame numbers, talk options, scenes, etc. The kind of anchor to use depends on context.
+
+* If in an expression, you want to refer to an anchor value that wouldn't normally make sense (for example, you need an evidence id in a frame-redirect to use an evidence_is_revaled check), use the following syntax {kind_of_anchor: name_of_anchor}. Kinds of anchors are limited to: frame, scene, talk, talk scene, evidence, profile. A talk scene anchor is a talk anchor that refers to the scene of the conversation, and not the conversation itself.
 
 The following examples illustrate these principles:
 
@@ -760,9 +762,20 @@ The word "Badge" is now enclosed in $. Since it’s part of an expression, Catal
 ```
 dispEv
 Badge, $my_expression$
+
+anc, my_expression
 ```
 
-Even if you’ve set an anchor named "my_expression," there is no kind of anchor that makes sense in the space for a position. Catalysis will crash.
+Even though you’ve set an anchor named "my_expression," only an evidence anchor would make sense here, so Catalysis will crash.
+
+```
+dispEv
+Badge, $frame: my_expression$
+
+anc, my_expression
+```
+
+You have now explicitly told Catalysis that you are using a frame anchor, so this code will work.
 
 Syntax for actions is more complicated, and has the following subheading:
 
