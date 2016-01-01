@@ -43,6 +43,10 @@ Table of Contents
 
 ## Changes/Notes
 
+### December 31
+* Expressions with the point command have been re-enabled.
+* The error messages for examination selectors have been changed.
+
 ### December 15
 * Miscellaneous error messages have been edited to be more useful.
 * Extra spaces at the beginning of a frame command are not purged any longer.
@@ -963,7 +967,7 @@ Prompts the player for evidence. Back button behavior is the same as with choice
 
 *$frame_anchor -> frame_anchor\**
 
-Prompts the player to point at an area. Back button behavior is the same as with choice. The movement term follows the same rules as a term in sceExamConvo, but commas do not need to be escaped here. Again, comma escaping is unnecessary, even in expression mode.
+Prompts the player to point at an area. Back button behavior is the same as with choice. The movement term follows the same rules as a term in sceExamConvo, but commas do not need to be escaped here. Again, comma escaping is unnecessary, even in expression mode. The frame anchor will always be the last argument.
 
 **playerIn**
 
