@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+	* [December 31](#december-31)
     * [December 15](#december-15)
   * [Set\-up](#set-up)
     * [Catalysis Prerequisites](#catalysis-prerequisites)
