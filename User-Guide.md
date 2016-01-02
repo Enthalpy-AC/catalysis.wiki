@@ -50,6 +50,7 @@ Table of Contents
 * Fixed an error caused by trying to use Unicode on a Windows device, resulting in a file encoding that Catalysis couldn't read.
 * Silenced the error from failure to open the catalyzed case in the editor.
 * Put up a message that the catalyzed case is going to be opened in the editor.
+* Added the new "startup" configuration setting, which determines the default mode for startup animations.
 
 ### December 31
 * Expressions with the point command have been re-enabled.
@@ -1092,6 +1093,8 @@ config_attribute_2: coinfig_value_2
 This syntax is near identical to object syntax. Setting autopause or autowrap will toggle on/off Catalysis’s automatic pausing and wrapping. Giving a punctuation mark followed by a number will change the pause Catalysis sets for that symbol, with 0 removing the pause altogether.  Valid punctuation is one of: . ! , - ? … ; :
 
 There is also the autoquote command, which toggles Catalysis’s default behavior of converting the "stylized" single and double quotes to the more AAO compatible ASCII characters. (Technically, Unicode 2018 and 2019 turn to 27, and Unicode 201C and 201D turn to 22.)
+
+Lastly, the startup command determines the default value for startup animations, whether they play before text, during text, or after text. Permissible values are skip, s, before, b, during, and d.
 
 The following code, which disables word wrap, disables pausing for colons, and adjusts the pause of a single period, and multiple periods. Note that … stands for any grouping of more than one period, which is taken to be an ellipsis.
 ```
