@@ -48,6 +48,7 @@ Table of Contents
 ### January 2
 * Set an err.txt file to be generated with traceback information upon encountering an unknown error.
 * Fixed an error caused by trying to use Unicode on a Windows device, resulting in a file encoding that Catalysis couldn't read.
+* Fixed a crash when trying to call a black background by not giving an argument to place.
 * Silenced the error from failure to open the catalyzed case in the editor.
 * Put up a message that the catalyzed case is going to be opened in the editor.
 * Added the new "startup" configuration setting, which determines the default mode for startup animations.
