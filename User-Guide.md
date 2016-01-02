@@ -47,6 +47,8 @@ Table of Contents
 
 ### January 2
 * Set an err.txt file to be generated with traceback information upon encountering an unknown error.
+* Fixed an error caused by trying to use Unicode on a Windows device, resulting in a file encoding that Catalysis couldn't read.
+
 ### December 31
 * Expressions with the point command have been re-enabled.
 * The error messages for examination selectors have been changed.
