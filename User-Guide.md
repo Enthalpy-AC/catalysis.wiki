@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+	* [January 2](#january-2)
 	* [December 31](#december-31)
     * [December 15](#december-15)
   * [Set\-up](#set-up)
@@ -44,6 +45,8 @@ Table of Contents
 
 ## Changes/Notes
 
+### January 2
+* Set an err.txt file to be generated with traceback information upon encountering an unknown error.
 ### December 31
 * Expressions with the point command have been re-enabled.
 * The error messages for examination selectors have been changed.
