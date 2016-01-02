@@ -56,7 +56,7 @@ Table of Contents
 * Let the point command refer to an object, instead of just a region.
 * Fixed a glitch preventing subjects from being added to objects with space-separated names.
 * Added a default setting to hide previous characters when the place is displayed, unless the erase command has already been used on this frame.
-* Added a default setting to set the camera position to that of the most recently declared person, if no position was given initially.
+* Added a default setting to set the camera position to that of the most recently sprite-set/positioned person, if no position was given initially.
 
 ### December 31
 * Expressions with the point command have been re-enabled.
@@ -485,7 +485,7 @@ Takes two arguments. Displays the place with the given handle (first argument, a
 
 *c, center, l, left, r, right, l2, AAI left, r2, AAI right, ll, left of left, rl, right of left, lr, left of right, rr, right of right, lc, left of center, rc, and right of center*
 
-If no place is explicitly defined, then each call to cPos will move the screen position to that character's position. If erase has not already been used, then calling a place will set previous characters to be hidden. If you do not, use erase twice before setting the place.
+If no place is explicitly defined, then each time a character is set or repositioned, the screen position will move to that character's position. If erase has not already been used, then calling a place will set previous characters to be hidden. If you do not, use erase twice before setting the place.
 
 **wait**
 
@@ -543,7 +543,7 @@ Can be used if the character lacks a startup animation, but will do nothing.
 
 Takes as an argument the keyword for the current speaker’s startup position. Requires a character and place be defined on that frame. Shares position keywords with place.
 
-If the place command called on this frame did not explicitly declare a position, then cPos will set the place position to be cPos's position.
+If the place command called on this frame did not explicitly declare a position, then cPos will set the place position to be cPos's position. The same effect occurs for setting a sprite.
 
 **pPos**
 
@@ -1095,7 +1095,7 @@ Adds everything after the first comma and space into the textbox without word wr
 
 **set_sprite**
 
-Sets the sprite. Takes the prefix and suffix of the relevant sprites as the arguments.
+Sets the sprite. Takes the prefix and suffix of the relevant sprites as the arguments. As with cPos, if the place position has only been implcitly defined, this will move the camera to the position of the sprite.
 
 ### Configuration Syntax
 
