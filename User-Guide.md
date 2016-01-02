@@ -48,6 +48,8 @@ Table of Contents
 ### January 2
 * Set an err.txt file to be generated with traceback information upon encountering an unknown error.
 * Fixed an error caused by trying to use Unicode on a Windows device, resulting in a file encoding that Catalysis couldn't read.
+* Silenced the error from failure to open the catalyzed case in the editor.
+* Put up a message that the catalyzed case is going to be opened in the editor.
 
 ### December 31
 * Expressions with the point command have been re-enabled.
@@ -105,7 +107,7 @@ If you want Catalysis to automatically upload the data into your case, update th
 
 The directory field is the folder/directory where you store the text files to make the trial from. If you have multiple Catalysis cases, you can keep them in different directories and simply change the directory value to work on a different case.
 
-You can now run Catalysis to make your first case using Catalysis! Right now, it just creates a popup, so it’s time to learn how to do more with it.
+You can now run Catalysis to make your first case using Catalysis! If you are logged into AAO on Firefox when you do so, Catalysis will open your new case in the editor for you. Right now, though, it just creates a popup, so it’s time to learn how to do more with it.
 
 ## Writing Objects
 
