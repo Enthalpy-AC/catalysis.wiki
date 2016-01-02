@@ -52,6 +52,8 @@ Table of Contents
 * Silenced the error from failure to open the catalyzed case in the editor.
 * Put up a message that the catalyzed case is going to be opened in the editor.
 * Added the new "startup" configuration setting, which determines the default mode for startup animations.
+* Changed syntax for the point command.
+* Let the point command refer to an object, instead of just a region.
 
 ### December 31
 * Expressions with the point command have been re-enabled.
@@ -965,7 +967,7 @@ Prompts the player for evidence. Back button behavior is the same as with choice
 
 **point**
 
-***global: back_button, background, fail_frame_anchor; multiple: movement_term(s), frame_anchor***
+***global: back_button, background, fail_frame_anchor; multiple: region_term, movement_term(s), frame_anchor***
 
 *$back_button -> back_button_yes_or_no*
 
@@ -973,11 +975,17 @@ Prompts the player for evidence. Back button behavior is the same as with choice
 
 *$fail_frame_anchor -> frame_id\**
 
+*$region term -> Expressions Not Supported*
+
 *$movement_term -> movement_term*
 
 *$frame_anchor -> frame_anchor\**
 
-Prompts the player to point at an area. Back button behavior is the same as with choice. The movement term follows the same rules as a term in sceExamConvo, but commas do not need to be escaped here. Again, comma escaping is unnecessary, even in expression mode. The frame anchor will always be the last argument.
+Prompts the player to point at an area. Back button behavior is the same as with choice.
+
+Each multiple argument must start with a region term, either "region" or "object". Selecting "region" tells Catalysis to expect a set of coordinations, in the same style of sceExamConvo. Selecting "object" tells it to expect the name of the subobject corresponding to the place.
+
+Due to the abundance of commas in examination coordinates, comma escaping is unnecessary, and Catalysis will handle that for you. Be warned that the first space after commas, if intended as part of the argument, will be purged, so a second space is needed. The frame anchor will always be the last argument.
 
 **playerIn**
 
