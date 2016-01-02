@@ -57,6 +57,7 @@ Table of Contents
 * Fixed a glitch preventing subjects from being added to objects with space-separated names.
 * Added a default setting to hide previous characters when the place is displayed, unless the erase command has already been used on this frame.
 * Added a default setting to set the camera position to that of the most recently sprite-set/positioned person, if no position was given initially.
+* Fixed a glitch regarding multiline comments in macros.
 
 ### December 31
 * Expressions with the point command have been re-enabled.
@@ -115,6 +116,8 @@ If you want Catalysis to automatically upload the data into your case, update th
 The directory field is the folder/directory where you store the text files to make the trial from. If you have multiple Catalysis cases, you can keep them in different directories and simply change the directory value to work on a different case.
 
 You can now run Catalysis to make your first case using Catalysis! If you are logged into AAO on Firefox when you do so, Catalysis will open your new case in the editor for you. Right now, though, it just creates a popup, so it’s time to learn how to do more with it.
+
+You can either continue on with the documentation, or look over the [sample case](https://github.com/Enthalpy-AC/catalysis/tree/master/test_case) provided and what it looks like in the [editor](http://aceattorney.sparklin.org/editor.php?trial_id=74165), and then return here.
 
 ## Writing Objects
 
