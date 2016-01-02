@@ -121,7 +121,7 @@ Zak Gramarye|zg|normal: n1, happy: h1, annoyed: ann1, pout: res1, laugh: lau1, p
 Name|Catalysis Text|Suffixes
 ---|---|---
 Apollo Justice|aj|normal: n, paper: pap, no: no, desk slam: desk, object: obj, zoom: zoom, damage: dmg, nervous: ner, confident: con, thinking: th, wince 1: winc1, wince 2: winc2
-Dick Gumshoe|dg|intense: int, confident: con, laugh: lau, thinking: th, sad: s, side: side, mad: m, huh: huh, hurt intense: int2, hurt laugh: h2, hurt huh: huh2, tan intense: int3, tan confident: con3, tan laugh: lau3, tan huh: huh3, tan mad: m3, tan sad: s3, normal: n1, tan normal: n3, tan side: side3
+Dick Gumshoe|dg|intense: int, confident: con, laugh: lau, thinking: th, sad: s, side: side, mad: m, huh: huh, hurt intense: int2, hurt laugh: h2, hurt huh: huh2, tan intense: int3, tan confident: con3, tan laugh: lau3, tan huh: huh3, tan mad: m3, tan sad: s3, normal: n, tan normal: n3, tan side: side3
 Ema Skye (Apollo Justice)|esa|normal: n, pout: res, side: side, eat: eat, eat normal: eatn, thinking: th, happy: h, shocked: sho, serious: ser, glasses adjust: gfix, glasses up: gup, glasses down: gdown
 Ema Skye|es|normal: n, happy: h, note: note, thinking: th, shocked: sho, mad: m, intense: int, huh: huh, nervous: ner, sad: s, aide normal: An, aide huh: Ahuh, aide intense: Aint, aide across: Aacr
 Fransizka von Karma|fvk|normal: n, curtsy: curt, whip: whip, annoyed: ann, object: obj, zoom: zoom,finger wag: wag, desk slam: desk, nervous: ner, damage: dmg, front normal: Fn, front confident: Fcon, front annoyed: Fann, front object: Fobj, front cry: Fcry
