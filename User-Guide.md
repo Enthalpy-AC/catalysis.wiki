@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [March 27](#march-27)
 	* [January 2](#january-2)
 	* [December 31](#december-31)
     * [December 15](#december-15)
@@ -44,6 +45,9 @@ Table of Contents
     * [Comment Syntax](#comment-syntax-1)
 
 ## Changes/Notes
+
+### March 27
+* Catalysis now only accepts UTF-8 files. The logic around file encoding has been reworked accordingly.
 
 ### January 2
 * Set an err.txt file to be generated with traceback information upon encountering an unknown error.
@@ -93,6 +97,8 @@ This is a major change. Please see the actions section if you are still confused
 ### Catalysis Prerequisites
 
 Your version of Catalysis depends on your operating system. Pick the appropriate download version from **[this link](https://github.com/Enthalpy-AC/catalysis/releases/latest)**. Those who want the executable version should pick the one specific to their operating system, while those who want the command line version should download the source code. You can use Catalysis by clicking on the executable or running catalysis.py. **Additionally, please install the included font to ensure word wrapping features work properly.**
+
+To use Catalysis, **all of your relevant text-files must be in UTF-8 encoding**. If Catalysis cannot understand the first line of your file, not using the right encoding is the most likely culprit. Most text editors already support changes in encoding, so look up how yours handles it.
 
 ### Using Catalysis
 
