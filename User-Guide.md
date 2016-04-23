@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [April 23](#april-23)
     * [March 27](#march-27)
 	* [January 2](#january-2)
 	* [December 31](#december-31)
@@ -45,6 +46,12 @@ Table of Contents
     * [Comment Syntax](#comment-syntax-1)
 
 ## Changes/Notes
+
+### April 23
+* Fixed a bug where press conversations would be incorrectly assigned to statements after the first cross-examination.
+* Fixed a bug where non-ASCII ellipses would be improperly punctuated.
+* Fixed miscellaneous errors where unicode in an unexpected place would break Catalysis.
+* Catalysis variables can now be used in any action argument, not just something that will be an expression in the AAO editor. $ and : symbols must now always be escaped in action arguments.
 
 ### March 27
 * Catalysis now only accepts UTF-8 files. The logic around file encoding has been reworked accordingly.
@@ -741,9 +748,9 @@ Catalysis allows actions, and the complexity of writing an action depends on how
 
 * To write an argument of an action - global or multiple - as a runtime expression, enclose the expression value of that part with { and }. An argument may have *further* pieces when a runtime expression is used, and those additionals pieces need not be prefixed with anything. **If you do not want to use expressions, you don’t need to use { and }.**
 
-* If you want a literal $ or : in expression mode, escape it with \\. If you want a literal { or } in any mode, escape it with \\.
+* If you want a literal $, :, {, or }, escape it with \\.
 
-* To use an anchor value in an expression, enclose the anchor name in $. Only anchors that make sense in context can be used. Acceptable anchors are named objects, frame numbers, talk options, scenes, etc. The kind of anchor to use depends on context.
+* To use an anchor value, enclose the anchor name in $. Only anchors that make sense in context can be used. Acceptable anchors are named objects, frame numbers, talk options, scenes, etc. The kind of anchor to use depends on context.
 
 * If in an expression, you want to refer to an anchor value that wouldn't normally make sense (for example, you need an evidence id in a frame-redirect to use an evidence_is_revaled check), use the following syntax {kind_of_anchor: name_of_anchor}. Kinds of anchors are limited to: frame, scene, talk, talk scene, evidence, profile. A talk scene anchor is a talk anchor that refers to the scene of the conversation, and not the conversation itself.
 
@@ -807,7 +814,7 @@ Badge, $frame: my_expression$
 anc, my_expression
 ```
 
-You have now explicitly told Catalysis that you are using a frame anchor, so this code will work.
+You have now explicitly told Catalysis that you are using a frame anchor, so this code will work. Note that this need not be in an expression, in curly braces, to work!
 
 Syntax for actions is more complicated, and has the following subheading:
 
