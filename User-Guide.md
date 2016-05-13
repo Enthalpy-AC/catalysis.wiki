@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [May 13](#may-13)
     * [April 23](#april-23)
     * [March 27](#march-27)
 	* [January 2](#january-2)
@@ -46,6 +47,13 @@ Table of Contents
     * [Comment Syntax](#comment-syntax-1)
 
 ## Changes/Notes
+
+### May 13
+* Migrated to Python3.
+* Auto-uploading will now open your case with the default browser, whatever it is.
+* Fixed a bug where non-ASCII characters would break error reporting.
+* Renamed revealFrame to revFrame for consistency.
+* Updated documentation on the positioning system.
 
 ### April 23
 * Fixed a bug where press conversations would be incorrectly assigned to statements after the first cross-examination.
@@ -103,7 +111,7 @@ This is a major change. Please see the actions section if you are still confused
 
 ### Catalysis Prerequisites
 
-Your version of Catalysis depends on your operating system. Pick the appropriate download version from **[this link](https://github.com/Enthalpy-AC/catalysis/releases/latest)**. Those who want the executable version should pick the one specific to their operating system, while those who want the command line version should download the source code. You can use Catalysis by clicking on the executable or running catalysis.py. **Additionally, please install the included font to ensure word wrapping features work properly.**
+Your version of Catalysis depends on your operating system. Pick the appropriate download version from **[this link](https://github.com/Enthalpy-AC/catalysis/releases/latest)**. Those who want the executable version should pick the one specific to their operating system, while those who want the command line (Python 3) version should download the source code. You can use Catalysis by clicking on the executable or running catalysis.py. **Additionally, please install the included font to ensure word wrapping features work properly.**
 
 To use Catalysis, **all of your relevant text-files must be in UTF-8 encoding**. If Catalysis cannot understand the first line of your file, not using the right encoding is the most likely culprit. Most text editors already support changes in encoding, so look up how yours handles it.
 
@@ -434,9 +442,9 @@ suffix is more complicated when used in a profile, because it has to be able to 
 
 * To redefine a specific sprite, use the syntax sprite_name_from_table: new_suffix.
 
-* To redefine the sprite that occurs in the editor right after the previous sprite you redefined, just use the suffix, without any semicolons. If used at the start, this will redefine the first sprite.
-
 * To do multiple redefinitions in a single line, separate them with a comma and a space.
+
+* To redefine the sprite that occurs in the editor (or on the Prefix-Suffix Table) right after the previous sprite, just use the suffix, without any semicolons. If used at the start of a new suffix line, this will redefine the first sprite.
 
 For example, Lisa Basil has three sprites: normal, happy, and nervous. To redefine happy and nervous, the syntax could be any of the following three:
 ```
@@ -456,6 +464,8 @@ This is my first frame, and it’s going to be awesome! I’m so excited!
 Alternately, if you want Lisa to speak without defining a new sprite for her on this frame, just type lb: instead of lb.n:
 
 Observe how quick it is to specify this! This is the advantage of a text-based system, and short keywords. **Specifying a character counts as a command.**
+
+Note that the character position is automatically set to center, and if a place is defined on this frame, the place position will be set to the position of the last character unless a position was explicitly set for the place.
 
 ### Command Syntax
 
@@ -529,7 +539,7 @@ Takes as an argument the frame’s typing speed.
 
 **mirror**
 
-Takes no argument, but toggles whether the latest sprite is mirrored. Requires a character be set.
+Takes no argument, but toggles whether the latest sprite is mirrored. Requires a sprite be set.
 
 **color**
 
@@ -559,7 +569,7 @@ Can be used if the character lacks a startup animation, but will do nothing.
 
 Takes as an argument the keyword for the current speaker’s startup position. Requires a character and place be defined on that frame. Shares position keywords with place.
 
-If the place command called on this frame did not explicitly declare a position, then cPos will set the place position to be cPos's position. The same effect occurs for setting a sprite.
+If the place command called on this frame did not explicitly declare a position, then cPos will set the place position to be cPos's position. cPos does not need to be called if you just want the center place.
 
 **pPos**
 
@@ -852,7 +862,7 @@ Hides or reveals evidence.
 
 Sets the game over redirection or frame to proceed to. Can’t be used on a merged frame.
 
-**hideFrame | revealFrame**
+**hideFrame | revFrame**
 
 ***global: None; multiple: frame anchor**
 
@@ -1099,7 +1109,7 @@ Calling the gen_obj command will create a generic objection, but calling pw_obj 
 
 ### Utility Functions
 
-Creating new frames and setting dialogue cannot be done by normal commands, so there are utility functions to make frames and set dialogue. These functions, while usable in frame_data.txt, are designed only for use in macros.
+Creating new frames and setting dialogue cannot be done by normal commands, so there are utility functions to make frames and set dialogue. These functions, while usable in frame_data.txt, are designed only for use in macros. In frames, Catalysis handles these automatically.
 
 **make_frame**
 
