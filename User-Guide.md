@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [May 14](#may-14)
     * [May 13](#may-13)
     * [April 23](#april-23)
     * [March 27](#march-27)
@@ -47,6 +48,9 @@ Table of Contents
     * [Comment Syntax](#comment-syntax-1)
 
 ## Changes/Notes
+
+### May 14
+* Fixed a bug introduced in yesterday's update, where using custom sprites would interfere with the order of default sprites.
 
 ### May 13
 * Migrated to Python3.
