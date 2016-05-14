@@ -442,28 +442,56 @@ Adding a speaker requires covering additional Profile syntax…
 
 ### Aside: Return to Profile Syntax
 
-To add a speaker, we must specify the speaker and their sprite. We do this using the prefix and suffix attributes mentioned earlier!
+The goal is to specify a speaker and a sprite through the syntax:
+```
+lb.n:
+```
 
-A prefix is a sequence of alphanumeric characters and underscores that tells us "who is speaking." If you’ve already defined a sprite, either through sprite or base, it also sets the suffixes for the poses available to the current sprite. You can find these defaults [here](https://github.com/Enthalpy-AC/catalysis/wiki/Prefix-Suffix-Table).
+The part before the dot, the prefix, tells us who is speaking. The part after the dot, the suffix, tells us what post they are in. These use the prefix and suffix attributes from profiles and sprites.
 
-A suffix is a sequence of alphanumeric characters and underscores that tells us "what pose is the speaker in." Each pose needs its own suffix, and suffixes for the current sprite are defined through either the prefix defaults, or suffix.
+Prefixes and suffixes can be any sequence of alphanumeric characters or underscores. **Prefix must always come before suffix, and in order for the default sprites to have their suffixes set, sprite must be defined before prefix, so Catalysis knows which default sprites you are using**. You can find the default suffixes [here](https://github.com/Enthalpy-AC/catalysis/wiki/Prefix-Suffix-Table).
 
-If you call suffix within a custom sprite subobject, it gives that custom sprite the suffix you specify.
+In custom_sprites, the suffix attribute gives the sprite the suffix.
 
-suffix is more complicated when used in a profile, because it has to be able to redefine suffixes for all the sprites that are already there. There are three rules here:
+In a profile, the suffix attribute makes changes from the default suffix listings for the default sprites. There are three rules here:
 
 * To redefine a specific sprite, use the syntax sprite_name_from_table: new_suffix.
 
-* To do multiple redefinitions in a single line, separate them with a comma and a space.
+* To do multiple redefinitions in a single line, separate the redefinitions with a comma and a space.
 
-* To redefine the sprite that occurs in the editor (or on the Prefix-Suffix Table) right after the previous sprite, just use the suffix, without any semicolons. If used at the start of a new suffix line, this will redefine the first sprite.
+* To redefine the sprite that occurs in the editor (or on the Prefix-Suffix Table) right after the previous sprite, just type your new suffix without the colon or table value. If used at the start of a new suffix line, this will redefine the first sprite.
 
-For example, Lisa Basil has three sprites: normal, happy, and nervous. To redefine happy and nervous, the syntax could be any of the following three:
+For example, Lisa Basil has three sprites: normal, happy, and nervous. To redefine happy and nervous, we can do any of the following:
 ```
+Profile Basil {
+sprite:: lisabasil
+prefix:: lisabasil
 suffix: happy: hap, nervous: nerv
-suffix: nervous: nerv, happy: hap
-suffix: happy: hap, nerv
+}
 ```
+
+```
+Profile Basil {
+sprite:: lisabasil
+prefix: ls
+suffix: suffix: nervous: nerv, happy: hap
+}
+```
+
+```
+Profile Basil {
+base: lisabasil
+suffix: suffix: happy: hap, nerv
+}
+```
+
+If we wanted to give her a custom sprite, we could write:
+```
+Basil Sprite {
+suffix: sf
+}
+```
+
 Syntax here can seem imposing, so reread this section and experiment around, if necessary.
 
 ### Speaker Syntax
