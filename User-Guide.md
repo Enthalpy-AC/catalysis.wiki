@@ -288,6 +288,10 @@ Now that the place has a handle, we can look at subojects!
 
 Foreground and background objects are objects that are part of another object, a specific place. Hence, they are sub-objects. Sub-object syntax is near identical to object syntax. The difference is that instead, the first line must be ```Catalysis_Handle_Of_Object Type_of_Suboject {```. Here is how to create a background object. Notice that the same rules for defining attributes apply.
 ```
+Place My_1st_Place {
+name: place name
+}
+
 My_1st_Place background {
 base: aj det
 name:: pw judge
@@ -325,8 +329,15 @@ Note that one colon is not followed by a space, and the other is. Both are accep
 
 ### Check Button Syntax
 
-If you want to add a check button, add another subobject! The subobjects here are text, image, and sound, and they all only have one attribute: content. Only the content of text supports line continuation. As example:
+If you want to add a check button, add another subobject! The subobjects here are text, image, and sound, and they all only have one attribute: content. Only the content of text supports line continuation. Continuing from the previous example:
 ```
+Evidence Victims_Passport {
+base: passport
+metadata: Type: Documents
+:Submitted as evidence by Detective
+: Gumshoe at the initial hearing.
+}
+
 Victims_Passport text {
 content: Shows the victim was out of
 : the country until the day before the
@@ -363,12 +374,13 @@ So far, it’s pretty straightforward! prefix and suffix are new, but **don’t 
 
 ### Custom Sprite Syntax
 
-Custom sprites work like any other subobject. They take the arguments name, still, talk, startup, and duration. The first argument is the "name" your custom sprite will take. The next three ask for URLs for the relevant sprites. duration is the duration of the startup animation.
-
-Custom sprites also take suffix, but more on this later!
+Custom sprites work like any other subobject. They take the arguments name, still, talk, startup, duration, suffix. The first argument is the "name" your custom sprite will take. The next three ask for URLs for the relevant sprites. duration is the duration of the startup animation. suffix is a string, and its purpose will be explained [later](#custom-sprite-syntax).
 
 Example:
 ```
+Profile My_1st_Profile {
+}
+
 My_1st_Profile sprite {
 name: My Name
 }
