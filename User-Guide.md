@@ -617,9 +617,9 @@ If the place command called on this frame did not explicitly declare a position,
 
 **pPos**
 
-Takes as an argument the keyword for the current place’s position, when the place has not been set. Permissible arguments are:
+Takes as an argument the keyword for the current place’s position, when the place has not been set. Due to the AAO editor, many places are not available under this command. Set the place explicitly or have somebody at the relevant position talk, instead. Permissible arguments are:
 
-*a, n, align center, auto, no move, align center*
+*a, auto, n, no move, ac, and align center*
 
 **speakerName**
 
