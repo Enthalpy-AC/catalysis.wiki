@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [July 23](#july-23)
     * [May 14](#may-14)
     * [May 13](#may-13)
     * [April 23](#april-23)
@@ -48,6 +49,10 @@ Table of Contents
     * [Comment Syntax](#comment-syntax-1)
 
 ## Changes/Notes
+
+### July 23
+* Autopause, autowrap, and autoquote now take keywords instead of being toggled.
+* Autopausing is now disabled for characters in the middle of a word, unless you are in the new legacy mode.
 
 ### May 14
 * Fixed a bug introduced in yesterday's update, where using custom sprites would interfere with the order of default sprites.
@@ -1176,11 +1181,27 @@ config_attribute: config_value
 config_attribute_2: coinfig_value_2
 }
 ```
-This syntax is near identical to object syntax. Setting autopause or autowrap will toggle on/off Catalysis’s automatic pausing and wrapping. Giving a punctuation mark followed by a number will change the pause Catalysis sets for that symbol, with 0 removing the pause altogether.  Valid punctuation is one of: . ! , - ? … ; :
+This syntax is near identical to object syntax.
 
-There is also the autoquote command, which toggles Catalysis’s default behavior of converting the "stylized" single and double quotes to the more AAO compatible ASCII characters. (Technically, Unicode 2018 and 2019 turn to 27, and Unicode 201C and 201D turn to 22.)
+**autopause**
 
-Lastly, the startup command determines the default value for startup animations, whether they play before text, during text, or after text. Permissible values are skip, s, before, b, during, and d.
+Takes as a value "on", "off", or "legacy". "on" by default. "on" will automatically pause any valid punctuation not in the middle of a word, except the very last one. "legacy" will also pause punctuation in the middle of a word. "off" disables the feature. Escaped punctuation is also exempted, as detailed **[here]([#writing-dialogue)**.
+
+**autowrap**
+
+Takes as a value "on" or "off". "on" by defult. "on" will automatically word wrap for AAO screens. "off" will not.
+
+**autoquote**
+
+Takes as a value "on" or "off". "on" by defult. "on" will automatically convert smart quotes to regular one. "off" will not. (Technically, Unicode 2018 and 2019 turn to 27, and Unicode 201C and 201D turn to 22.)
+
+**startup**
+
+Determines the default value for startup animations, whether they play before text, during text, or after text. Permissible values are skip, s, before, b, during, and d.
+
+**. ! , - ? … ; :**
+
+Giving a punctuation mark in the above set, followed by a number will change the pause Catalysis sets for that symbol, with 0 removing the pause altogether.
 
 The following code, which disables word wrap, disables pausing for colons, and adjusts the pause of a single period, and multiple periods. Note that … stands for any grouping of more than one period, which is taken to be an ellipsis.
 ```
