@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [July 24](#july-24)
     * [July 23](#july-23)
     * [May 14](#may-14)
     * [May 13](#may-13)
@@ -49,6 +50,10 @@ Table of Contents
     * [Comment Syntax](#comment-syntax-1)
 
 ## Changes/Notes
+
+### July 24
+* An auto-escape system has been added.
+* The demo case has been updated to use the auto-escape, as well as midword disabling of autopause.
 
 ### July 23
 * Autopause, autowrap, and autoquote now take keywords instead of being toggled.
@@ -1194,6 +1199,10 @@ Takes as a value "on" or "off". "on" by defult. "on" will automatically word wra
 **autoquote**
 
 Takes as a value "on" or "off". "on" by defult. "on" will automatically convert smart quotes to regular one. "off" will not. (Technically, Unicode 2018 and 2019 turn to 27, and Unicode 201C and 201D turn to 22.)
+
+**autoescape**
+
+Takes a series of space separated words. Any word in the list will be exempted from auto-pausing. This is useful for abbreviations, such as Mr. or Aug. The words are case-insensitive, so either mr. or Mr. will work. The punctuation must be included.
 
 **startup**
 
