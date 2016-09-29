@@ -9,6 +9,8 @@ Table of Contents
   * [Miscellaneous](#miscellaneous)
   * [Weapons](#weapons)
 
+*The keyword "none" is also available. Using double-colon to set your icon to none will set the icon to the default question mark.*
+
 ### Animals
 
 Name|Catalysis Text
