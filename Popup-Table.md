@@ -16,6 +16,7 @@ Take that|take that
 Gotcha|gotcha
 Eureka|eureka
 Guilty|guilty
+Not so fast|not so fast
 Not guilty|not guilty
 Witness Testimony|testimony
 Cross Examination|cross
