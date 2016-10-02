@@ -6,6 +6,10 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [October 1](#oct-1)
+    * [September 30](#sept-30)
+    * [September 29](#sept-29)
+    * [September 28](#sept-28)
     * [July 24](#july-24)
     * [July 23](#july-23)
     * [May 14](#may-14)
@@ -50,6 +54,32 @@ Table of Contents
     * [Comment Syntax](#comment-syntax-1)
 
 ## Changes/Notes
+
+### October 2
+* Fixed to the internal loop.
+* Addition of an autohide action.
+* Added error catching on the number of errors allowable in selector.txt.
+
+### October 1
+* Fixed a bug where the pause of a colon couldn't be changed.
+* Allowed Catalysis to run in a loop.
+
+### September 30
+* Allowed pausing of em dashes and en dashes.
+* Fixed a bug in deferring Catalysis closure.
+* sceExamConvo now supports examining objects. This change is not backwards compatible.
+
+### September 29
+* Allowed the use of multiple scroll types. This change is backwards incompatible.
+* Allowed the use of a url when selecting a background for point.
+* Added "none" to the list of acceptable evidence selections with double-colon syntax.
+* Added a feature to defer Catalysis crashing until a specified number of errors has been reached, or the file with an error in it has finished running. This change modifies the selector.txt file and is not backwards compatible.
+
+### September 28
+* Fixed a bug that disabled all AA3 and AA4 places.
+* Fixed a bug where the speed command was not usable on a cross-examination statement.
+* Fixed a bug where animated AAO backgrounds were unusable.
+* Allowed the use of point on default places.
 
 ### July 24
 * An auto-escape system has been added.
@@ -137,18 +167,22 @@ Now open up the file called selector.txt. Currently, it looks like:
 
 ```
 USERNAME:
-nullname
+AAO_username_here
 PASSWORD:
-nullpass
+AAO_password_here
 DIRECTORY:
 first_directory
 TRIAL_ID:
-null
+trial_id_number_here
+MAX_ERRORS:
+max_errors_before_crash_here
 ```
     
 If you want Catalysis to automatically upload the data into your case, update the username, password, and trial id numbers with the target information. If you do not want those, set the trial id to not be a number. Catalysis will still output the file as testData.txt in the file of your choice, where you can use the [save page](http://aceattorney.sparklin.org/V6_Test/save.php) instead.
 
 The directory field is the folder/directory where you store the text files to make the trial from. If you have multiple Catalysis cases, you can keep them in different directories and simply change the directory value to work on a different case.
+
+The max errors field specifies how many errors will cause Catalysis to stop running. This must be a number at least one.
 
 You can now run Catalysis to make your first case using Catalysis! If you are logged into AAO on Firefox when you do so, Catalysis will open your new case in the editor for you. Right now, though, it just creates a popup, so it’s time to learn how to do more with it.
 
@@ -585,7 +619,7 @@ Takes no arguments. Toggles whether previous characters are erased. Note that de
 
 **scroll**
 
-Takes no arguments. Toggles scrolling.
+Takes as an argument the scroll type for the frame. Available scroll types are "none", "linear", "bezier", "ease_in", and "ease_out". Set to "none" by default.
 
 **speed**
 
@@ -642,6 +676,10 @@ Takes as an argument the name of the character the character to lipsync to. Givi
 **anc**
 
 Takes as an argument an "anchor name." By referring to this anchor later, you can redirect to the frame on which this anchor is placed. By itself, this command does nothing.
+
+**autohide**
+
+This command does nothing on its own but changes the reading instructions for frames. This toggles the autohide function, which is originally off. When autohide is on, any time a character is called on a frame without a place and without erase being called earlier, characters will be set to hidden.
 
 ### Cross-Examinations
 
@@ -754,7 +792,11 @@ Creates the examine option and takes as an optional argument the Catalysis name 
 
 **sceExamConvo**
 
-Creates an examine option. It takes as a mandatory argument the shape to create: poly for polygon, rect for rectangle, or circle for circle. It also takes as arguments the pixel-numbers that specify the region to examine. poly requires a sequence of x and y coordinates, rect requires upper-left x, upper-left y, lower-right x, lower-right y, and circle needs x-coordinate of the center, y-coordinate of the center, and radius. Comma escaping is unnecessary.
+Creates an examine option. It takes as a mandatory argument the type of object to examine: a _region_ or an _object_.
+
+If a region, it next takes the shape to create: poly for polygon, rect for rectangle, or circle for circle. It also takes as arguments the pixel-numbers that specify the region to examine. poly requires a sequence of x and y coordinates, rect requires upper-left x, upper-left y, lower-right x, lower-right y, and circle needs x-coordinate of the center, y-coordinate of the center, and radius. Comma escaping is unnecessary.
+
+If an object, simply supply the name of the object. If working with an AAO default, any dummy word will do.
 
 **sceMove**
 
@@ -1058,7 +1100,7 @@ Prompts the player for evidence. Back button behavior is the same as with choice
 
 *$back_button -> back_button_yes_or_no*
 
-*$background -> place id\**
+*$background -> place_id or url\**
 
 *$fail_frame_anchor -> frame_id\**
 
@@ -1208,7 +1250,7 @@ Takes a series of space separated words. Any word in the list will be exempted f
 
 Determines the default value for startup animations, whether they play before text, during text, or after text. Permissible values are skip, s, before, b, during, and d.
 
-**. ! , - ? … ; :**
+**. ! , - – — ? … ; :**
 
 Giving a punctuation mark in the above set, followed by a number will change the pause Catalysis sets for that symbol, with 0 removing the pause altogether.
 
