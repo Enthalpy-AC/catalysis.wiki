@@ -6,6 +6,7 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
+    * [October 9](#oct-9)
     * [October 1](#oct-1)
     * [September 30](#sept-30)
     * [September 29](#sept-29)
@@ -54,6 +55,11 @@ Table of Contents
     * [Comment Syntax](#comment-syntax-1)
 
 ## Changes/Notes
+
+### October 9
+* Bugfix where Catalysis would not terminate after a bad number of lines.
+* The Windows executable can now be used for people with versions earlier than 10.
+* Minor refactoring.
 
 ### October 2
 * Fixed to the internal loop.
