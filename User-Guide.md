@@ -6,7 +6,8 @@ Table of Contents
 ---
 
   * [Changes/Notes](#changesnotes)
-    * [October 9](#oct-9)
+    * [October 16, 2021](#october-16-2021)[
+    * [October 9, 2016](#october-9-2016)
     * [October 1](#oct-1)
     * [September 30](#sept-30)
     * [September 29](#sept-29)
@@ -56,7 +57,14 @@ Table of Contents
 
 ## Changes/Notes
 
-### October 9
+### October 16 2021
+* Added three-line detection capabilities.
+* Added fade support.
+* Added support for appearance and disappearance modes.
+* Updated auto-uploader to work with new host.
+* Changed a bare prefix to call set_sprite rather than speaker_id
+
+### October 9 2016
 * Bugfix where Catalysis would not terminate after a bad number of lines.
 * The Windows executable can now be used for people with versions earlier than 10.
 * Minor refactoring.
@@ -555,7 +563,7 @@ So, how do you add a speaker? Replace the line that said "null" with a prefix, a
 lb.n:
 This is my first frame, and it’s going to be awesome! I’m so excited!
 ```
-Alternately, if you want Lisa to speak without defining a new sprite for her on this frame, just type lb: instead of lb.n:
+Alternately, if you want Lisa to speak without defining a new sprite for her on this frame, just type `lb:` instead of `lb.n:`
 
 Observe how quick it is to specify this! This is the advantage of a text-based system, and short keywords. **Specifying a character counts as a command.**
 
@@ -639,6 +647,10 @@ Takes no argument, but toggles whether the latest sprite is mirrored. Requires a
 
 Takes as an argument a hexadecimal code or word to set the text color to. Note that the keyword for typewriter is *lime* not *green*. AAO’s blue is 6BC7F6, but skyblue is very close.
 
+**fade**
+
+Constructs a fade. The first argument is one of *in, out* and controls whether it is a fade in or fade out. The second argument is the fade color, which works as does color. The third argument is the time in ms. The fourth argument controls what is faded. Permissible keywords are: *bg, bgchar, nottext, all*.
+
 **blip**
 
 Takes as an argument a keyword for the kind of speech blip to use. Reset whenever a new character is called. Permissible keywords are:
@@ -650,6 +662,18 @@ Takes as an argument a keyword for the kind of speech blip to use. Reset wheneve
 Takes as an argument the keyword for lipsyncing the current speaker. Requires a character be defined on that frame. Permissible keywords are:
 
 *s, sync, n, do not talk, k, keep talking, a, and auto.*
+
+**appear**
+
+Takes as an argument the keyword for the current speaker's appearance animation. Requires a character be defined on that frame. Permissible keywords are:
+
+*n, none, l, left, r, right, f, fade*
+
+**disappear**
+
+Takes as an argument the keyword for the current speaker's disappearance animation. Requires a character be defined on that frame. Permissible keywords are:
+
+*n, none, l, left, r, right, f, fade, a, appear*
 
 **startup**
 
@@ -1235,6 +1259,10 @@ config_attribute_2: coinfig_value_2
 }
 ```
 This syntax is near identical to object syntax.
+
+**threelines**
+
+Takes as a value "on" or "off". "on" by default. "on" will automatically raise an error if text takes more than three lines. "off" will not. 
 
 **autopause**
 
